@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-communicator-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCommunicator",
+  "ontologySha256": "c06381729929dc857d26612dfba12ecf05f2288ab296a90c77222c75e1d37731",
+  "ontologyMetadataSha256": "5b32badd227ffb131ff26aa8ea4291b7d2daa8e6937fc15ccb4d8c82be2b5597",
+  "sdkTreeSha256": "bb727b553ed483eb0acc716729ea28b4341db2f7c09026ec9106bfdf67bbd955",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ce04d4756e72414965d70ee7ea52b2027e26da7c4be99462ac891644812c0763"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4ed791b5be85353b2635d1e3c4cc64a29a777fed7fbd3a7a028b81caba4bd822"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b9a8f98348148932932ae0238c7a8a443fb6209aed14b3b9d9493d6531e9b5da"
+    },
+    {
+      "path": "sdk/ontology/actions/approveDraftCandidate.ts",
+      "sha256": "b7cf42cca75a0881699f7a6174aeb7824eb27b8f311c28a904288c63a24c4483"
+    },
+    {
+      "path": "sdk/ontology/actions/closeConversationThread.ts",
+      "sha256": "4db385d53a9cc68c545686d600e980269bfc8509a6654681c963ba0f827695a1"
+    },
+    {
+      "path": "sdk/ontology/actions/executeDeliveryOrchestration.ts",
+      "sha256": "e4e3b2524e62876623b7c2332b3cd3dde5d918082f70657d9258a3cb83bbe7d9"
+    },
+    {
+      "path": "sdk/ontology/actions/generateCommunicationStrategy.ts",
+      "sha256": "9dda2e7e1ae8d14a55891ea2be45888f1316463ea6ba2c91e98f9177d8d6d0b2"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleFollowUpAction.ts",
+      "sha256": "08522a7afa16a1c5bbb0f30cbb2d2bcb04fb1fa7832801f52a2cb7faf23d420f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c12e7a333946e08f1866441a8d415d1b2dcbc71ece13cdf9d66a5d5b35f6d149"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e26d01ad403fd7c633540c06642b924f3215e802d23407678ea00a2bfa1dc468"
+    },
+    {
+      "path": "sdk/ontology/objects/CommunicationStrategy.ts",
+      "sha256": "4dafdf9a2a5e4a0d259c6da6846d4aa27d41eaa5e062b7809f103164a1b5571d"
+    },
+    {
+      "path": "sdk/ontology/objects/ConversationThread.ts",
+      "sha256": "ef4768e48df280b8ca96fba0b5c236ba84a62cbf467d6cc80cdb93d62334ef47"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryOrchestration.ts",
+      "sha256": "15f93d842a7c45d0ffed97cbe2a2bfe70c991312b4bfbf19fb6049f8b20b8265"
+    },
+    {
+      "path": "sdk/ontology/objects/DraftCandidate.ts",
+      "sha256": "1a5e136d4779adc29bb3dce59bc39e688a5b33a0029f4e79031b7435114221e9"
+    },
+    {
+      "path": "sdk/ontology/objects/FollowUpAction.ts",
+      "sha256": "024027e2ec5d35aa4a4c33ec85934e4111c535d4ee65ca936a427412c6aac39b"
+    },
+    {
+      "path": "sdk/ontology/objects/PolicyGuardrail.ts",
+      "sha256": "38877b59c3d51566bfb27ee6cb4fae2d774ca4dc801a0b5f58b62d9acf9abe33"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
