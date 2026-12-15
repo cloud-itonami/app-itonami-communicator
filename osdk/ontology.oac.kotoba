@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-communicator
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communicatorcontrolplane.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-communicator")
+  (:iri-base "https://itonami.cloud/ns/communicator-control-plane#")
+
+  (class :communicator-control-plane/CommunicationStrategy
+    (:extends [:kotoba/Resource])
+    (:implements [:communicator-control-plane/DomainGovernedArtifact])
+    (:primary-key :communicator-control-plane/entityId)
+    (:required [:communicator-control-plane/entityId :communicator-control-plane/strategyTitle :communicator-control-plane/toneProfile :communicator-control-plane/escalationLevel :communicator-control-plane/requiresApproval])
+    (:invariant "forall s: CommunicationStrategy, s.escalationLevel >= 2 -> exists d: DraftCandidate, d.approved == true")
+    (:meaning "Enforces that any CommunicationStrategy with escalationLevel >= 2 must have a corresponding approval before a DraftCandidate can be delivere"))
+
+  (class :communicator-control-plane/DraftCandidate
+    (:extends [:kotoba/Resource])
+    (:implements [:communicator-control-plane/DomainGovernedArtifact])
+    (:primary-key :communicator-control-plane/entityId)
+    (:required [:communicator-control-plane/entityId :communicator-control-plane/subjectLine :communicator-control-plane/bodyContent :communicator-control-plane/wordCount :communicator-control-plane/sentimentScore :communicator-control-plane/generatedAt])
+    (:invariant "forall o: DeliveryOrchestration, o.providerSelection in {'gmail','outlook','auto'} -> no direct provider reference exists outside DeliveryOr")
+    (:meaning "Ensures that provider-specific details are encapsulated within DeliveryOrchestration and never leak into strategy or draft objects."))
+
+  (class :communicator-control-plane/DeliveryOrchestration
+    (:extends [:kotoba/Resource])
+    (:implements [:communicator-control-plane/DomainGovernedArtifact])
+    (:primary-key :communicator-control-plane/entityId)
+    (:required [:communicator-control-plane/entityId :communicator-control-plane/providerSelection :communicator-control-plane/sendAttemptCount :communicator-control-plane/retryDelayMs :communicator-control-plane/fallbackProvider :communicator-control-plane/lastAttemptAt])
+    (:invariant "forall t: ConversationThread, t.messageCount > 0 -> exists f: FollowUpAction, f.originatingThread == t.entityId")
+    (:meaning "Guarantees that every ConversationThread maintains a complete message history and follow-up linkage."))
+
+  (class :communicator-control-plane/ConversationThread
+    (:extends [:kotoba/Resource])
+    (:implements [:communicator-control-plane/DomainGovernedArtifact])
+    (:primary-key :communicator-control-plane/entityId)
+    (:required [:communicator-control-plane/entityId :communicator-control-plane/threadSubject :communicator-control-plane/messageCount :communicator-control-plane/lastActivityAt :communicator-control-plane/isActive :communicator-control-plane/followUpDueAt])
+    (:invariant "forall g: PolicyGuardrail, g.isEnabled == true && g.enforcementLevel == 3 -> forall s: CommunicationStrategy, s in g.constrainedStrategies -")
+    (:meaning "Validates that no CommunicationStrategy can be executed if any active PolicyGuardrail with enforcementLevel == 3 constrains it."))
+
+  (class :communicator-control-plane/PolicyGuardrail
+    (:extends [:kotoba/Resource])
+    (:implements [:communicator-control-plane/DomainGovernedArtifact])
+    (:primary-key :communicator-control-plane/entityId)
+    (:required [:communicator-control-plane/entityId :communicator-control-plane/policyName :communicator-control-plane/policyCategory :communicator-control-plane/enforcementLevel :communicator-control-plane/isEnabled :communicator-control-plane/lastModifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy rule that constrains communication behavior, such as approval requirements or prohibited content patterns."))
+
+  (class :communicator-control-plane/FollowUpAction
+    (:extends [:kotoba/Resource])
+    (:implements [:communicator-control-plane/DomainGovernedArtifact])
+    (:primary-key :communicator-control-plane/entityId)
+    (:required [:communicator-control-plane/entityId :communicator-control-plane/actionDescription :communicator-control-plane/priority :communicator-control-plane/dueAt :communicator-control-plane/isCompleted :communicator-control-plane/assignedTo])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A first-class object representing a scheduled follow-up action derived from conversation state."))
+
+  (relation :communicator-control-plane/strategyProducesDraft
+    (:from :communicator-control-plane/CommunicationStrategy)
+    (:to :communicator-control-plane/DraftCandidate)
+    (:foreign-key :communicator-control-plane/entityId))
+
+  (relation :communicator-control-plane/draftDeliveredVia
+    (:from :communicator-control-plane/DraftCandidate)
+    (:to :communicator-control-plane/DeliveryOrchestration)
+    (:foreign-key :communicator-control-plane/entityId))
+
+  (relation :communicator-control-plane/threadContainsDraft
+    (:from :communicator-control-plane/ConversationThread)
+    (:to :communicator-control-plane/DraftCandidate)
+    (:foreign-key :communicator-control-plane/entityId))
+
+  (relation :communicator-control-plane/guardrailConstrainsStrategy
+    (:from :communicator-control-plane/PolicyGuardrail)
+    (:to :communicator-control-plane/CommunicationStrategy)
+    (:foreign-key :communicator-control-plane/entityId))
+
+  (relation :communicator-control-plane/threadTriggersFollowUp
+    (:from :communicator-control-plane/ConversationThread)
+    (:to :communicator-control-plane/FollowUpAction)
+    (:foreign-key :communicator-control-plane/entityId))
+
+  (action :communicator-control-plane/generate-communication-strategy
+    (:target :communicator-control-plane/CommunicationStrategy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new communication strategy based on emotional analytics signals and policy guardrails."))
+
+  (action :communicator-control-plane/approve-draft-candidate
+    (:target :communicator-control-plane/DraftCandidate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a draft candidate as approved for delivery, satisfying high-risk approval requirements."))
+
+  (action :communicator-control-plane/execute-delivery-orchestration
+    (:target :communicator-control-plane/DeliveryOrchestration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers provider selection and message send through the mailer and external-service-adapter."))
+
+  (action :communicator-control-plane/close-conversation-thread
+    (:target :communicator-control-plane/ConversationThread)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a conversation thread as inactive and archives its state."))
+
+  (action :communicator-control-plane/schedule-follow-up-action
+    (:target :communicator-control-plane/FollowUpAction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new follow-up action with priority and due date derived from thread state."))
+
+)
