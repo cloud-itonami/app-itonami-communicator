@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateCommunicationStrategy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +47,44 @@ export namespace generateCommunicationStrategy {
       nullable: false;
       type: 'string';
     };
+    generatedAt: {
+      displayName: 'GeneratedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiresApproval: {
-      displayName: 'RequiresApproval';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    strategyTitle: {
-      displayName: 'StrategyTitle';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    toneProfile: {
-      displayName: 'ToneProfile';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    strategyVersion: {
+      displayName: 'StrategyVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    toneDirective: {
+      displayName: 'ToneDirective';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +104,11 @@ export namespace generateCommunicationStrategy {
   };
 
   /**
-   * Creates a new communication strategy based on emotional analytics signals and policy guardrails.
+   * Invokes the agent component to produce a new strategy version, adapting tone and escalation using emotional-analytics signals.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +119,19 @@ export namespace generateCommunicationStrategy {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresApproval?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly strategyTitle: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly toneProfile: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly strategyVersion: ActionParam.PrimitiveType<'integer'>;
+
+    readonly toneDirective: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace generateCommunicationStrategy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new communication strategy based on emotional analytics signals and policy guardrails.
+     * Invokes the agent component to produce a new strategy version, adapting tone and escalation using emotional-analytics signals.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateCommunicationStrategy.Params,
@@ -124,28 +156,32 @@ export namespace generateCommunicationStrategy {
 }
 
 /**
- * Creates a new communication strategy based on emotional analytics signals and policy guardrails.
+ * Invokes the agent component to produce a new strategy version, adapting tone and escalation using emotional-analytics signals.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"integer">} escalationLevel
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresApproval]
- * @param {ActionParam.PrimitiveType<"string">} strategyTitle
- * @param {ActionParam.PrimitiveType<"string">} toneProfile
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} strategyVersion
+ * @param {ActionParam.PrimitiveType<"string">} toneDirective
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateCommunicationStrategy extends ActionDefinition<generateCommunicationStrategy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateCommunicationStrategy';
-    description: 'Creates a new communication strategy based on emotional analytics signals and policy guardrails.';
+    description: 'Invokes the agent component to produce a new strategy version, adapting tone and escalation using emotional-analytics signals.';
     displayName: 'Generate Communication Strategy';
     modifiedEntities: {
       CommunicationStrategy: {

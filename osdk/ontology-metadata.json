@@ -1,23 +1,23 @@
 {
   "actionTypes": {
-    "approve-draft-candidate": {
-      "apiName": "approve-draft-candidate",
-      "description": "Marks a draft candidate as approved for delivery, satisfying high-risk approval requirements.",
-      "displayName": "Approve Draft Candidate",
+    "activate-policy-guardrail": {
+      "apiName": "activate-policy-guardrail",
+      "description": "Activates or deactivates a policy guardrail, updating the egress posture and risk threshold enforcement.",
+      "displayName": "Activate Policy Guardrail",
       "operations": [
         {
-          "objectTypeApiName": "DraftCandidate",
+          "objectTypeApiName": "PolicyGuardrail",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "bodyContent": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BodyContent",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -44,6 +44,755 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastEvaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastEvaluatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "policyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskThreshold": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RiskThreshold",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.activate-policy-guardrail",
+      "status": "ACTIVE"
+    },
+    "approve-draft-candidate": {
+      "apiName": "approve-draft-candidate",
+      "description": "Approves a draft candidate for delivery, transitioning it from pending to approved state. Required for high-risk drafts above the policy guardrail threshold.",
+      "displayName": "Approve Draft Candidate",
+      "operations": [
+        {
+          "objectTypeApiName": "DraftCandidate",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "draftBody": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DraftBody",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RiskScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.approve-draft-candidate",
+      "status": "ACTIVE"
+    },
+    "close-conversation-thread": {
+      "apiName": "close-conversation-thread",
+      "description": "Marks a conversation thread as archived and closes it, preventing further outbound messages on the thread.",
+      "displayName": "Close Conversation Thread",
+      "operations": [
+        {
+          "objectTypeApiName": "ConversationThread",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "externalThreadId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExternalThreadId",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isArchived": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsArchived",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastActivityAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastActivityAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provider": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Provider",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sentimentScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SentimentScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "threadSubject": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ThreadSubject",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.close-conversation-thread",
+      "status": "ACTIVE"
+    },
+    "execute-delivery-orchestration": {
+      "apiName": "execute-delivery-orchestration",
+      "description": "Triggers provider-native delivery through the mailer and external-service adapter, respecting egress posture and execution mode.",
+      "displayName": "Execute Delivery Orchestration",
+      "operations": [
+        {
+          "objectTypeApiName": "DeliveryOrchestration",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deliveryStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeliveryStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExecutedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "selectedProvider": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SelectedProvider",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.execute-delivery-orchestration",
+      "status": "ACTIVE"
+    },
+    "generate-communication-strategy": {
+      "apiName": "generate-communication-strategy",
+      "description": "Invokes the agent component to produce a new strategy version, adapting tone and escalation using emotional-analytics signals.",
+      "displayName": "Generate Communication Strategy",
+      "operations": [
+        {
+          "objectTypeApiName": "CommunicationStrategy",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "escalationLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EscalationLevel",
           "required": true,
           "typeClasses": []
         },
@@ -118,522 +867,48 @@
             }
           }
         },
-        "sentimentScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "SentimentScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "subjectLine": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SubjectLine",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "wordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WordCount",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.approve-draft-candidate",
-      "status": "ACTIVE"
-    },
-    "close-conversation-thread": {
-      "apiName": "close-conversation-thread",
-      "description": "Marks a conversation thread as inactive and archives its state.",
-      "displayName": "Close Conversation Thread",
-      "operations": [
-        {
-          "objectTypeApiName": "ConversationThread",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "followUpDueAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "FollowUpDueAt",
+          "displayName": "IsApproved",
           "required": false,
           "typeClasses": []
         },
-        "governanceStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastActivityAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastActivityAt",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "messageCount": {
+        "strategyVersion": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "MessageCount",
+          "displayName": "StrategyVersion",
           "required": true,
           "typeClasses": []
         },
-        "threadSubject": {
+        "toneDirective": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ThreadSubject",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.close-conversation-thread",
-      "status": "ACTIVE"
-    },
-    "execute-delivery-orchestration": {
-      "apiName": "execute-delivery-orchestration",
-      "description": "Triggers provider selection and message send through the mailer and external-service-adapter.",
-      "displayName": "Execute Delivery Orchestration",
-      "operations": [
-        {
-          "objectTypeApiName": "DeliveryOrchestration",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "fallbackProvider": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FallbackProvider",
-          "required": false,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "lastAttemptAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastAttemptAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "providerSelection": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProviderSelection",
-          "required": true,
-          "typeClasses": []
-        },
-        "retryDelayMs": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RetryDelayMs",
-          "required": true,
-          "typeClasses": []
-        },
-        "sendAttemptCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "SendAttemptCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.execute-delivery-orchestration",
-      "status": "ACTIVE"
-    },
-    "generate-communication-strategy": {
-      "apiName": "generate-communication-strategy",
-      "description": "Creates a new communication strategy based on emotional analytics signals and policy guardrails.",
-      "displayName": "Generate Communication Strategy",
-      "operations": [
-        {
-          "objectTypeApiName": "CommunicationStrategy",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "escalationLevel": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EscalationLevel",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "requiresApproval": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "RequiresApproval",
-          "required": false,
-          "typeClasses": []
-        },
-        "strategyTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StrategyTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "toneProfile": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ToneProfile",
+          "displayName": "ToneDirective",
           "required": true,
           "typeClasses": []
         },
@@ -661,7 +936,7 @@
     },
     "schedule-follow-up-action": {
       "apiName": "schedule-follow-up-action",
-      "description": "Creates a new follow-up action with priority and due date derived from thread state.",
+      "description": "Creates a scheduled follow-up action linked to a conversation thread, ensuring continuity of external communication.",
       "displayName": "Schedule Follow-Up Action",
       "operations": [
         {
@@ -679,12 +954,12 @@
           "required": true,
           "typeClasses": []
         },
-        "assignedTo": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssignedTo",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -694,15 +969,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dueAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DueAt",
           "required": true,
           "typeClasses": []
         },
@@ -795,12 +1061,39 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "priority": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "Priority",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduledFor": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledFor",
           "required": true,
           "typeClasses": []
         },
@@ -829,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-communicator under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CommunicationStrategy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,20 +1233,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "draftCandidates",
-          "cardinality": "MANY",
-          "displayName": "draftCandidates",
-          "linkTypeRid": "ri.CommunicationStrategy.strategy-produces-draft.DraftCandidate",
-          "objectTypeApiName": "DraftCandidate",
+          "apiName": "thread",
+          "cardinality": "ONE",
+          "displayName": "thread",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ConversationThread.thread-has-strategy.CommunicationStrategy",
+          "objectTypeApiName": "ConversationThread",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingGuardrail",
-          "cardinality": "ONE",
-          "displayName": "governingGuardrail",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PolicyGuardrail.guardrail-constrains-strategy.CommunicationStrategy",
-          "objectTypeApiName": "PolicyGuardrail",
+          "apiName": "draftCandidates",
+          "cardinality": "MANY",
+          "displayName": "draftCandidates",
+          "linkTypeRid": "ri.CommunicationStrategy.strategy-produced-draft.DraftCandidate",
+          "objectTypeApiName": "DraftCandidate",
           "status": "ACTIVE"
         }
       ],
@@ -969,7 +1254,7 @@
         "aliases": [],
         "apiName": "CommunicationStrategy",
         "datasources": [],
-        "description": "A planned communication approach produced by the agent component, including tone, escalation path, and approval requirements.",
+        "description": "Agent-generated plan for tone, escalation, and send-path selection, adapted using emotional signals.",
         "displayName": "Communication Strategy",
         "icon": {
           "color": "#2D72D2",
@@ -979,6 +1264,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommunicationStrategy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1039,6 +1336,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "generatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GeneratedAt",
+            "rid": "ri.CommunicationStrategy.generatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1051,36 +1360,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresApproval": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "RequiresApproval",
-            "rid": "ri.CommunicationStrategy.requiresApproval",
+            "displayName": "IsApproved",
+            "rid": "ri.CommunicationStrategy.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "strategyTitle": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StrategyTitle",
-            "rid": "ri.CommunicationStrategy.strategyTitle",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommunicationStrategy.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "toneProfile": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ToneProfile",
-            "rid": "ri.CommunicationStrategy.toneProfile",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommunicationStrategy.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "strategyVersion": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "StrategyVersion",
+            "rid": "ri.CommunicationStrategy.strategyVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toneDirective": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ToneDirective",
+            "rid": "ri.CommunicationStrategy.toneDirective",
             "status": {
               "type": "active"
             },
@@ -1121,7 +1454,7 @@
     "ConversationThread": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1130,19 +1463,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "drafts",
+          "apiName": "strategies",
           "cardinality": "MANY",
-          "displayName": "drafts",
-          "linkTypeRid": "ri.ConversationThread.thread-contains-draft.DraftCandidate",
-          "objectTypeApiName": "DraftCandidate",
+          "displayName": "strategies",
+          "linkTypeRid": "ri.ConversationThread.thread-has-strategy.CommunicationStrategy",
+          "objectTypeApiName": "CommunicationStrategy",
           "status": "ACTIVE"
         },
         {
           "apiName": "followUpActions",
           "cardinality": "MANY",
           "displayName": "followUpActions",
-          "linkTypeRid": "ri.ConversationThread.thread-triggers-follow-up.FollowUpAction",
+          "linkTypeRid": "ri.ConversationThread.thread-has-follow-up.FollowUpAction",
           "objectTypeApiName": "FollowUpAction",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.communicator-control-plane-to-repository-anchor.ConversationThread",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.communicator-control-plane-to-canonical-parent.ConversationThread",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1150,7 +1501,7 @@
         "aliases": [],
         "apiName": "ConversationThread",
         "datasources": [],
-        "description": "A persistent conversation thread managed by the conversation-memory component, tracking state and follow-up actions.",
+        "description": "Persistent record of an external communication thread spanning Gmail or Outlook, holding conversation memory and state.",
         "displayName": "Conversation Thread",
         "icon": {
           "color": "#2D72D2",
@@ -1160,6 +1511,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConversationThread.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1208,12 +1571,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "followUpDueAt": {
+          "externalThreadId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "FollowUpDueAt",
-            "rid": "ri.ConversationThread.followUpDueAt",
+            "displayName": "ExternalThreadId",
+            "rid": "ri.ConversationThread.externalThreadId",
             "status": {
               "type": "active"
             },
@@ -1232,12 +1595,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isArchived": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ConversationThread.isActive",
+            "displayName": "IsArchived",
+            "rid": "ri.ConversationThread.isArchived",
             "status": {
               "type": "active"
             },
@@ -1256,12 +1619,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "messageCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "MessageCount",
-            "rid": "ri.ConversationThread.messageCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConversationThread.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provider": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Provider",
+            "rid": "ri.ConversationThread.provider",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConversationThread.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sentimentScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SentimentScore",
+            "rid": "ri.ConversationThread.sentimentScore",
             "status": {
               "type": "active"
             },
@@ -1314,7 +1713,7 @@
     "DeliveryOrchestration": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1323,11 +1722,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceDraft",
+          "apiName": "draftCandidate",
           "cardinality": "ONE",
-          "displayName": "sourceDraft",
+          "displayName": "draftCandidate",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DraftCandidate.draft-delivered-via.DeliveryOrchestration",
+          "linkTypeRid": "ri.DraftCandidate.draft-executed-via-orchestration.DeliveryOrchestration",
           "objectTypeApiName": "DraftCandidate",
           "status": "ACTIVE"
         }
@@ -1336,7 +1735,7 @@
         "aliases": [],
         "apiName": "DeliveryOrchestration",
         "datasources": [],
-        "description": "A record tracking provider selection, send attempt, retry logic, and fallback routing for a message delivery.",
+        "description": "Execution record that selects provider, routes through mailer and external-service adapter, and tracks delivery outcome.",
         "displayName": "Delivery Orchestration",
         "icon": {
           "color": "#2D72D2",
@@ -1346,12 +1745,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeliveryOrchestration.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DeliveryOrchestration.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deliveryStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeliveryStatus",
+            "rid": "ri.DeliveryOrchestration.deliveryStatus",
             "status": {
               "type": "active"
             },
@@ -1382,24 +1805,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "executedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.DeliveryOrchestration.executionMode",
+            "displayName": "ExecutedAt",
+            "rid": "ri.DeliveryOrchestration.executedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fallbackProvider": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FallbackProvider",
-            "rid": "ri.DeliveryOrchestration.fallbackProvider",
+            "displayName": "ExecutionMode",
+            "rid": "ri.DeliveryOrchestration.executionMode",
             "status": {
               "type": "active"
             },
@@ -1418,48 +1841,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAttemptAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastAttemptAt",
-            "rid": "ri.DeliveryOrchestration.lastAttemptAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "providerSelection": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderSelection",
-            "rid": "ri.DeliveryOrchestration.providerSelection",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeliveryOrchestration.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retryDelayMs": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RetryDelayMs",
-            "rid": "ri.DeliveryOrchestration.retryDelayMs",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeliveryOrchestration.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sendAttemptCount": {
+          "selectedProvider": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SendAttemptCount",
-            "rid": "ri.DeliveryOrchestration.sendAttemptCount",
+            "displayName": "SelectedProvider",
+            "rid": "ri.DeliveryOrchestration.selectedProvider",
             "status": {
               "type": "active"
             },
@@ -1500,7 +1911,7 @@
     "DraftCandidate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1509,29 +1920,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingStrategy",
+          "apiName": "strategy",
           "cardinality": "ONE",
-          "displayName": "producingStrategy",
+          "displayName": "strategy",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommunicationStrategy.strategy-produces-draft.DraftCandidate",
+          "linkTypeRid": "ri.CommunicationStrategy.strategy-produced-draft.DraftCandidate",
           "objectTypeApiName": "CommunicationStrategy",
           "status": "ACTIVE"
         },
         {
-          "apiName": "deliveryOrchestrations",
+          "apiName": "orchestrations",
           "cardinality": "MANY",
-          "displayName": "deliveryOrchestrations",
-          "linkTypeRid": "ri.DraftCandidate.draft-delivered-via.DeliveryOrchestration",
+          "displayName": "orchestrations",
+          "linkTypeRid": "ri.DraftCandidate.draft-executed-via-orchestration.DeliveryOrchestration",
           "objectTypeApiName": "DeliveryOrchestration",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentThread",
+          "apiName": "guardrail",
           "cardinality": "ONE",
-          "displayName": "parentThread",
+          "displayName": "guardrail",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ConversationThread.thread-contains-draft.DraftCandidate",
-          "objectTypeApiName": "ConversationThread",
+          "linkTypeRid": "ri.PolicyGuardrail.guardrail-constrains-draft.DraftCandidate",
+          "objectTypeApiName": "PolicyGuardrail",
           "status": "ACTIVE"
         }
       ],
@@ -1539,7 +1950,7 @@
         "aliases": [],
         "apiName": "DraftCandidate",
         "datasources": [],
-        "description": "A draft message body produced by the agent component as part of a communication strategy.",
+        "description": "A candidate message body produced by the agent component, subject to approval before delivery.",
         "displayName": "Draft Candidate",
         "icon": {
           "color": "#2D72D2",
@@ -1549,12 +1960,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bodyContent": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BodyContent",
-            "rid": "ri.DraftCandidate.bodyContent",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DraftCandidate.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1567,6 +1978,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.DraftCandidate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "draftBody": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DraftBody",
+            "rid": "ri.DraftCandidate.draftBody",
             "status": {
               "type": "active"
             },
@@ -1609,18 +2032,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.DraftCandidate.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1633,24 +2044,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sentimentScore": {
+          "isApproved": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "SentimentScore",
-            "rid": "ri.DraftCandidate.sentimentScore",
+            "displayName": "IsApproved",
+            "rid": "ri.DraftCandidate.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subjectLine": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubjectLine",
-            "rid": "ri.DraftCandidate.subjectLine",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DraftCandidate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DraftCandidate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RiskScore",
+            "rid": "ri.DraftCandidate.riskScore",
             "status": {
               "type": "active"
             },
@@ -1680,18 +2115,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wordCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WordCount",
-            "rid": "ri.DraftCandidate.wordCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.DraftCandidate",
@@ -1703,7 +2126,7 @@
     "FollowUpAction": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1712,11 +2135,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingThread",
+          "apiName": "thread",
           "cardinality": "ONE",
-          "displayName": "originatingThread",
+          "displayName": "thread",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ConversationThread.thread-triggers-follow-up.FollowUpAction",
+          "linkTypeRid": "ri.ConversationThread.thread-has-follow-up.FollowUpAction",
           "objectTypeApiName": "ConversationThread",
           "status": "ACTIVE"
         }
@@ -1725,7 +2148,7 @@
         "aliases": [],
         "apiName": "FollowUpAction",
         "datasources": [],
-        "description": "A first-class object representing a scheduled follow-up action derived from conversation state.",
+        "description": "Scheduled follow-up task linked to a conversation thread, ensuring continuity of external communication.",
         "displayName": "Follow-Up Action",
         "icon": {
           "color": "#2D72D2",
@@ -1747,12 +2170,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "assignedTo": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssignedTo",
-            "rid": "ri.FollowUpAction.assignedTo",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FollowUpAction.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1765,18 +2188,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.FollowUpAction.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dueAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DueAt",
-            "rid": "ri.FollowUpAction.dueAt",
             "status": {
               "type": "active"
             },
@@ -1843,12 +2254,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FollowUpAction.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "priority": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "Priority",
             "rid": "ri.FollowUpAction.priority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FollowUpAction.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledFor": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScheduledFor",
+            "rid": "ri.FollowUpAction.scheduledFor",
             "status": {
               "type": "active"
             },
@@ -1889,7 +2336,7 @@
     "PolicyGuardrail": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1898,11 +2345,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "constrainedStrategies",
+          "apiName": "constrainedDrafts",
           "cardinality": "MANY",
-          "displayName": "constrainedStrategies",
-          "linkTypeRid": "ri.PolicyGuardrail.guardrail-constrains-strategy.CommunicationStrategy",
-          "objectTypeApiName": "CommunicationStrategy",
+          "displayName": "constrainedDrafts",
+          "linkTypeRid": "ri.PolicyGuardrail.guardrail-constrains-draft.DraftCandidate",
+          "objectTypeApiName": "DraftCandidate",
           "status": "ACTIVE"
         }
       ],
@@ -1910,7 +2357,7 @@
         "aliases": [],
         "apiName": "PolicyGuardrail",
         "datasources": [],
-        "description": "A policy rule that constrains communication behavior, such as approval requirements or prohibited content patterns.",
+        "description": "Policy rule that constrains agent behavior, requiring approval for high-risk communication and enforcing egress posture.",
         "displayName": "Policy Guardrail",
         "icon": {
           "color": "#2D72D2",
@@ -1920,6 +2367,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PolicyGuardrail.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1938,18 +2397,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.PolicyGuardrail.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "enforcementLevel": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EnforcementLevel",
-            "rid": "ri.PolicyGuardrail.enforcementLevel",
             "status": {
               "type": "active"
             },
@@ -1992,36 +2439,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnabled": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnabled",
-            "rid": "ri.PolicyGuardrail.isEnabled",
+            "displayName": "IsActive",
+            "rid": "ri.PolicyGuardrail.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "lastEvaluatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.PolicyGuardrail.lastModifiedAt",
+            "displayName": "LastEvaluatedAt",
+            "rid": "ri.PolicyGuardrail.lastEvaluatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyCategory": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyCategory",
-            "rid": "ri.PolicyGuardrail.policyCategory",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PolicyGuardrail.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2034,6 +2481,30 @@
             },
             "displayName": "PolicyName",
             "rid": "ri.PolicyGuardrail.policyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PolicyGuardrail.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskThreshold": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RiskThreshold",
+            "rid": "ri.PolicyGuardrail.riskThreshold",
             "status": {
               "type": "active"
             },
@@ -2070,54 +2541,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "communicatorControlPlaneGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "communicatorControlPlaneGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.communicator-control-plane-to-repository-anchor.ConversationThread",
+          "objectTypeApiName": "ConversationThread",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "communicatorControlPlaneDomainItems",
+          "cardinality": "MANY",
+          "displayName": "communicatorControlPlaneDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.communicator-control-plane-to-canonical-parent.ConversationThread",
+          "objectTypeApiName": "ConversationThread",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCommunicator",
-    "description": "Ontology for orchestrating external conversations through Gmail and Outlook with agent decision layers, policy guardrails, and persistent conversation memory.",
+    "description": "Ontology for orchestrating external conversations through Gmail and Outlook with policy guardrails, approval workflows, and emotional-aware strategy adaptation.",
     "displayName": "Itonami Communicator Control Plane",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-communicator-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

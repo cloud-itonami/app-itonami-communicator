@@ -17,20 +17,14 @@ export namespace scheduleFollowUpAction {
       nullable: false;
       type: 'string';
     };
-    assignedTo: {
-      displayName: 'AssignedTo';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    dueAt: {
-      displayName: 'DueAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -65,11 +59,29 @@ export namespace scheduleFollowUpAction {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     priority: {
       displayName: 'Priority';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scheduledFor: {
+      displayName: 'ScheduledFor';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +98,14 @@ export namespace scheduleFollowUpAction {
   };
 
   /**
-   * Creates a new follow-up action with priority and due date derived from thread state.
+   * Creates a scheduled follow-up action linked to a conversation thread, ensuring continuity of external communication.
    */
   export interface Params {
     readonly actionDescription: ActionParam.PrimitiveType<'string'>;
 
-    readonly assignedTo?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly dueAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,7 +117,13 @@ export namespace scheduleFollowUpAction {
 
     readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly priority: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scheduledFor: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace scheduleFollowUpAction {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new follow-up action with priority and due date derived from thread state.
+     * Creates a scheduled follow-up action linked to a conversation thread, ensuring continuity of external communication.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: scheduleFollowUpAction.Params,
@@ -132,29 +148,31 @@ export namespace scheduleFollowUpAction {
 }
 
 /**
- * Creates a new follow-up action with priority and due date derived from thread state.
+ * Creates a scheduled follow-up action linked to a conversation thread, ensuring continuity of external communication.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actionDescription
- * @param {ActionParam.PrimitiveType<"string">} [assignedTo]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} dueAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} priority
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} scheduledFor
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface scheduleFollowUpAction extends ActionDefinition<scheduleFollowUpAction.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'scheduleFollowUpAction';
-    description: 'Creates a new follow-up action with priority and due date derived from thread state.';
+    description: 'Creates a scheduled follow-up action linked to a conversation thread, ensuring continuity of external communication.';
     displayName: 'Schedule Follow-Up Action';
     modifiedEntities: {
       FollowUpAction: {

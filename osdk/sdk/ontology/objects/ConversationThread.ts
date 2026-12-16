@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DraftCandidate } from './DraftCandidate.js';
+import type { CommunicationStrategy } from './CommunicationStrategy.js';
 import type { FollowUpAction } from './FollowUpAction.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +20,37 @@ import type {
 
 export namespace ConversationThread {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'followUpDueAt'
+    | 'externalThreadId'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isArchived'
     | 'lastActivityAt'
-    | 'messageCount'
+    | 'ontologyVerificationState'
+    | 'provider'
+    | 'repositoryAnchorId'
+    | 'sentimentScore'
     | 'threadSubject'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly drafts: DraftCandidate.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly followUpActions: FollowUpAction.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly strategies: CommunicationStrategy.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,9 +78,9 @@ export namespace ConversationThread {
     /**
      *   property status: active
      *
-     *   display name: 'FollowUpDueAt'
+     *   display name: 'ExternalThreadId'
      */
-    readonly followUpDueAt: $PropType['timestamp'] | undefined;
+    readonly externalThreadId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +90,9 @@ export namespace ConversationThread {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsArchived'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isArchived: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +102,27 @@ export namespace ConversationThread {
     /**
      *   property status: active
      *
-     *   display name: 'MessageCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly messageCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Provider'
+     */
+    readonly provider: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SentimentScore'
+     */
+    readonly sentimentScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +171,7 @@ export interface ConversationThread extends $ObjectTypeDefinition {
     strictProps: ConversationThread.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConversationThread';
-    description: 'A persistent conversation thread managed by the conversation-memory component, tracking state and follow-up actions.';
+    description: 'Persistent record of an external communication thread spanning Gmail or Outlook, holding conversation memory and state.';
     displayName: 'Conversation Thread';
     icon: {
       type: 'blueprint';
@@ -148,19 +180,27 @@ export interface ConversationThread extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drafts: $ObjectMetadata.Link<DraftCandidate, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       followUpActions: $ObjectMetadata.Link<FollowUpAction, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      strategies: $ObjectMetadata.Link<CommunicationStrategy, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,9 +228,9 @@ export interface ConversationThread extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FollowUpDueAt'
+       *   display name: 'ExternalThreadId'
        */
-      followUpDueAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      externalThreadId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +240,9 @@ export interface ConversationThread extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsArchived'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +252,27 @@ export interface ConversationThread extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MessageCount'
+       *   display name: 'OntologyVerificationState'
        */
-      messageCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Provider'
+       */
+      provider: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SentimentScore'
+       */
+      sentimentScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

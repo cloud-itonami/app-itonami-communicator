@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ConversationThread } from './ConversationThread.js';
 import type { DraftCandidate } from './DraftCandidate.js';
-import type { PolicyGuardrail } from './PolicyGuardrail.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,34 @@ import type {
 
 export namespace CommunicationStrategy {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'escalationLevel'
     | 'executionMode'
+    | 'generatedAt'
     | 'governanceStatus'
-    | 'requiresApproval'
-    | 'strategyTitle'
-    | 'toneProfile'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'strategyVersion'
+    | 'toneDirective'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly draftCandidates: DraftCandidate.ObjectSet;
-    readonly governingGuardrail: $SingleLinkAccessor<PolicyGuardrail>;
+    readonly thread: $SingleLinkAccessor<ConversationThread>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,27 +79,45 @@ export namespace CommunicationStrategy {
     /**
      *   property status: active
      *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresApproval'
+     *   display name: 'IsApproved'
      */
-    readonly requiresApproval: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StrategyTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly strategyTitle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToneProfile'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly toneProfile: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StrategyVersion'
+     */
+    readonly strategyVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ToneDirective'
+     */
+    readonly toneDirective: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface CommunicationStrategy extends $ObjectTypeDefinition {
     strictProps: CommunicationStrategy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommunicationStrategy';
-    description: 'A planned communication approach produced by the agent component, including tone, escalation path, and approval requirements.';
+    description: 'Agent-generated plan for tone, escalation, and send-path selection, adapted using emotional signals.';
     displayName: 'Communication Strategy';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,25 @@ export interface CommunicationStrategy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       draftCandidates: $ObjectMetadata.Link<DraftCandidate, true>;
-      governingGuardrail: $ObjectMetadata.Link<PolicyGuardrail, false>;
+      thread: $ObjectMetadata.Link<ConversationThread, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,27 +221,45 @@ export interface CommunicationStrategy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresApproval'
+       *   display name: 'IsApproved'
        */
-      requiresApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StrategyTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      strategyTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToneProfile'
+       *   display name: 'RepositoryAnchorId'
        */
-      toneProfile: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StrategyVersion'
+       */
+      strategyVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ToneDirective'
+       */
+      toneDirective: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

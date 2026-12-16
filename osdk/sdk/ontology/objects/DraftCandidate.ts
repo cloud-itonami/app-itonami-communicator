@@ -3,7 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CommunicationStrategy } from './CommunicationStrategy.js';
 import type { DeliveryOrchestration } from './DeliveryOrchestration.js';
-import type { ConversationThread } from './ConversationThread.js';
+import type { PolicyGuardrail } from './PolicyGuardrail.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,38 +19,45 @@ import type {
 
 export namespace DraftCandidate {
   export type PropertyKeys =
-    | 'bodyContent'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'draftBody'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'sentimentScore'
-    | 'subjectLine'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'riskScore'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wordCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly deliveryOrchestrations: DeliveryOrchestration.ObjectSet;
-    readonly parentThread: $SingleLinkAccessor<ConversationThread>;
-    readonly producingStrategy: $SingleLinkAccessor<CommunicationStrategy>;
+    readonly guardrail: $SingleLinkAccessor<PolicyGuardrail>;
+    readonly orchestrations: DeliveryOrchestration.ObjectSet;
+    readonly strategy: $SingleLinkAccessor<CommunicationStrategy>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BodyContent'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bodyContent: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DraftBody'
+     */
+    readonly draftBody: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,27 +79,33 @@ export namespace DraftCandidate {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SentimentScore'
+     *   display name: 'IsApproved'
      */
-    readonly sentimentScore: $PropType['double'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubjectLine'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly subjectLine: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskScore'
+     */
+    readonly riskScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -105,12 +118,6 @@ export namespace DraftCandidate {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WordCount'
-     */
-    readonly wordCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +148,7 @@ export interface DraftCandidate extends $ObjectTypeDefinition {
     strictProps: DraftCandidate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DraftCandidate';
-    description: 'A draft message body produced by the agent component as part of a communication strategy.';
+    description: 'A candidate message body produced by the agent component, subject to approval before delivery.';
     displayName: 'Draft Candidate';
     icon: {
       type: 'blueprint';
@@ -150,15 +157,15 @@ export interface DraftCandidate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deliveryOrchestrations: $ObjectMetadata.Link<DeliveryOrchestration, true>;
-      parentThread: $ObjectMetadata.Link<ConversationThread, false>;
-      producingStrategy: $ObjectMetadata.Link<CommunicationStrategy, false>;
+      guardrail: $ObjectMetadata.Link<PolicyGuardrail, false>;
+      orchestrations: $ObjectMetadata.Link<DeliveryOrchestration, true>;
+      strategy: $ObjectMetadata.Link<CommunicationStrategy, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +174,21 @@ export interface DraftCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BodyContent'
+       *   display name: 'CanonicalTargetId'
        */
-      bodyContent: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DraftBody'
+       */
+      draftBody: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +210,33 @@ export interface DraftCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SentimentScore'
+       *   display name: 'IsApproved'
        */
-      sentimentScore: $PropertyDef<'double', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubjectLine'
+       *   display name: 'OntologyVerificationState'
        */
-      subjectLine: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskScore'
+       */
+      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,12 +249,6 @@ export interface DraftCandidate extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WordCount'
-       */
-      wordCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.DraftCandidate';
     status: 'ACTIVE';
