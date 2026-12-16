@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeDeliveryOrchestration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    deliveryStatus: {
+      displayName: 'DeliveryStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,16 +41,16 @@ export namespace executeDeliveryOrchestration {
       nullable: false;
       type: 'string';
     };
+    executedAt: {
+      displayName: 'ExecutedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    fallbackProvider: {
-      displayName: 'FallbackProvider';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     governanceStatus: {
@@ -47,29 +59,23 @@ export namespace executeDeliveryOrchestration {
       nullable: false;
       type: 'string';
     };
-    lastAttemptAt: {
-      displayName: 'LastAttemptAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    providerSelection: {
-      displayName: 'ProviderSelection';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    selectedProvider: {
+      displayName: 'SelectedProvider';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    retryDelayMs: {
-      displayName: 'RetryDelayMs';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    sendAttemptCount: {
-      displayName: 'SendAttemptCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +92,30 @@ export namespace executeDeliveryOrchestration {
   };
 
   /**
-   * Triggers provider selection and message send through the mailer and external-service-adapter.
+   * Triggers provider-native delivery through the mailer and external-service adapter, respecting egress posture and execution mode.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deliveryStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly executedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly fallbackProvider?: ActionParam.PrimitiveType<'string'> | null;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastAttemptAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly providerSelection: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly retryDelayMs: ActionParam.PrimitiveType<'integer'>;
-
-    readonly sendAttemptCount: ActionParam.PrimitiveType<'integer'>;
+    readonly selectedProvider: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace executeDeliveryOrchestration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers provider selection and message send through the mailer and external-service-adapter.
+     * Triggers provider-native delivery through the mailer and external-service adapter, respecting egress posture and execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeDeliveryOrchestration.Params,
@@ -132,29 +140,30 @@ export namespace executeDeliveryOrchestration {
 }
 
 /**
- * Triggers provider selection and message send through the mailer and external-service-adapter.
+ * Triggers provider-native delivery through the mailer and external-service adapter, respecting egress posture and execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} deliveryStatus
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} executedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [fallbackProvider]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastAttemptAt]
- * @param {ActionParam.PrimitiveType<"string">} providerSelection
- * @param {ActionParam.PrimitiveType<"integer">} retryDelayMs
- * @param {ActionParam.PrimitiveType<"integer">} sendAttemptCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} selectedProvider
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeDeliveryOrchestration extends ActionDefinition<executeDeliveryOrchestration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeDeliveryOrchestration';
-    description: 'Triggers provider selection and message send through the mailer and external-service-adapter.';
+    description: 'Triggers provider-native delivery through the mailer and external-service adapter, respecting egress posture and execution mode.';
     displayName: 'Execute Delivery Orchestration';
     modifiedEntities: {
       DeliveryOrchestration: {

@@ -1,4 +1,5 @@
 export {
+  activatePolicyGuardrail,
   approveDraftCandidate,
   closeConversationThread,
   executeDeliveryOrchestration,
@@ -16,6 +17,8 @@ export {
   DeliveryOrchestration,
   DraftCandidate,
   FollowUpAction,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PolicyGuardrail,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

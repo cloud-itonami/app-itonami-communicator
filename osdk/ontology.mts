@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,73 +34,146 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-communicator under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objCommunicationStrategy = defineObject({
-  apiName: "CommunicationStrategy",
-  displayName: "Communication Strategy",
-  pluralDisplayName: "Communication Strategys",
-  description: "A planned communication approach produced by the agent component, including tone, escalation path, and approval requirements.",
+export const objConversationThread = defineObject({
+  apiName: "ConversationThread",
+  displayName: "Conversation Thread",
+  pluralDisplayName: "Conversation Threads",
+  description: "Persistent record of an external communication thread spanning Gmail or Outlook, holding conversation memory and state.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    strategyTitle: str(),
-    toneProfile: str(),
+    threadSubject: str(),
+    provider: str(),
+    externalThreadId: str(),
+    lastActivityAt: ts(),
+    isArchived: bool(),
+    sentimentScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCommunicationStrategy = defineObject({
+  apiName: "CommunicationStrategy",
+  displayName: "Communication Strategy",
+  pluralDisplayName: "Communication Strategys",
+  description: "Agent-generated plan for tone, escalation, and send-path selection, adapted using emotional signals.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    strategyVersion: int(),
+    toneDirective: str(),
     escalationLevel: int(),
-    requiresApproval: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    generatedAt: ts(),
+    isApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,21 +183,22 @@ export const objDraftCandidate = defineObject({
   apiName: "DraftCandidate",
   displayName: "Draft Candidate",
   pluralDisplayName: "Draft Candidates",
-  description: "A draft message body produced by the agent component as part of a communication strategy.",
+  description: "A candidate message body produced by the agent component, subject to approval before delivery.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    subjectLine: str(),
-    bodyContent: str(),
-    wordCount: int(),
-    sentimentScore: dbl(),
-    generatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    draftBody: str(),
+    riskScore: dbl(),
+    isApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,69 +208,22 @@ export const objDeliveryOrchestration = defineObject({
   apiName: "DeliveryOrchestration",
   displayName: "Delivery Orchestration",
   pluralDisplayName: "Delivery Orchestrations",
-  description: "A record tracking provider selection, send attempt, retry logic, and fallback routing for a message delivery.",
+  description: "Execution record that selects provider, routes through mailer and external-service adapter, and tracks delivery outcome.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    providerSelection: str(),
-    sendAttemptCount: int(),
-    retryDelayMs: int(),
-    fallbackProvider: str(),
-    lastAttemptAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objConversationThread = defineObject({
-  apiName: "ConversationThread",
-  displayName: "Conversation Thread",
-  pluralDisplayName: "Conversation Threads",
-  description: "A persistent conversation thread managed by the conversation-memory component, tracking state and follow-up actions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    threadSubject: str(),
-    messageCount: int(),
-    lastActivityAt: ts(),
-    isActive: bool(),
-    followUpDueAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPolicyGuardrail = defineObject({
-  apiName: "PolicyGuardrail",
-  displayName: "Policy Guardrail",
-  pluralDisplayName: "Policy Guardrails",
-  description: "A policy rule that constrains communication behavior, such as approval requirements or prohibited content patterns.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    policyName: str(),
-    policyCategory: str(),
-    enforcementLevel: int(),
-    isEnabled: bool(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    selectedProvider: str(),
+    executedAt: ts(),
+    deliveryStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,28 +233,79 @@ export const objFollowUpAction = defineObject({
   apiName: "FollowUpAction",
   displayName: "Follow-Up Action",
   pluralDisplayName: "Follow-Up Actions",
-  description: "A first-class object representing a scheduled follow-up action derived from conversation state.",
+  description: "Scheduled follow-up task linked to a conversation thread, ensuring continuity of external communication.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     actionDescription: str(),
+    scheduledFor: ts(),
     priority: int(),
-    dueAt: ts(),
     isCompleted: bool(),
-    assignedTo: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkStrategyProducesDraft = defineLink({
-  apiName: "strategyProducesDraft",
+export const objPolicyGuardrail = defineObject({
+  apiName: "PolicyGuardrail",
+  displayName: "Policy Guardrail",
+  pluralDisplayName: "Policy Guardrails",
+  description: "Policy rule that constrains agent behavior, requiring approval for high-risk communication and enforcing egress posture.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    policyName: str(),
+    riskThreshold: dbl(),
+    isActive: bool(),
+    lastEvaluatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkThreadHasStrategy = defineLink({
+  apiName: "threadHasStrategy",
+  one: {
+    object: objConversationThread,
+    metadata: {
+      apiName: "strategies",
+      displayName: "strategies",
+      pluralDisplayName: "strategies",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommunicationStrategy,
+    metadata: {
+      apiName: "thread",
+      displayName: "thread",
+      pluralDisplayName: "thread",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkStrategyProducedDraft = defineLink({
+  apiName: "strategyProducedDraft",
   one: {
     object: objCommunicationStrategy,
     metadata: {
@@ -237,86 +318,40 @@ export const linkStrategyProducesDraft = defineLink({
   toMany: {
     object: objDraftCandidate,
     metadata: {
-      apiName: "producingStrategy",
-      displayName: "producingStrategy",
-      pluralDisplayName: "producingStrategy",
+      apiName: "strategy",
+      displayName: "strategy",
+      pluralDisplayName: "strategy",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDraftDeliveredVia = defineLink({
-  apiName: "draftDeliveredVia",
+export const linkDraftExecutedViaOrchestration = defineLink({
+  apiName: "draftExecutedViaOrchestration",
   one: {
     object: objDraftCandidate,
     metadata: {
-      apiName: "deliveryOrchestrations",
-      displayName: "deliveryOrchestrations",
-      pluralDisplayName: "deliveryOrchestrations",
+      apiName: "orchestrations",
+      displayName: "orchestrations",
+      pluralDisplayName: "orchestrations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDeliveryOrchestration,
     metadata: {
-      apiName: "sourceDraft",
-      displayName: "sourceDraft",
-      pluralDisplayName: "sourceDraft",
+      apiName: "draftCandidate",
+      displayName: "draftCandidate",
+      pluralDisplayName: "draftCandidate",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkThreadContainsDraft = defineLink({
-  apiName: "threadContainsDraft",
-  one: {
-    object: objConversationThread,
-    metadata: {
-      apiName: "drafts",
-      displayName: "drafts",
-      pluralDisplayName: "drafts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objDraftCandidate,
-    metadata: {
-      apiName: "parentThread",
-      displayName: "parentThread",
-      pluralDisplayName: "parentThread",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkGuardrailConstrainsStrategy = defineLink({
-  apiName: "guardrailConstrainsStrategy",
-  one: {
-    object: objPolicyGuardrail,
-    metadata: {
-      apiName: "constrainedStrategies",
-      displayName: "constrainedStrategies",
-      pluralDisplayName: "constrainedStrategies",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCommunicationStrategy,
-    metadata: {
-      apiName: "governingGuardrail",
-      displayName: "governingGuardrail",
-      pluralDisplayName: "governingGuardrail",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkThreadTriggersFollowUp = defineLink({
-  apiName: "threadTriggersFollowUp",
+export const linkThreadHasFollowUp = defineLink({
+  apiName: "threadHasFollowUp",
   one: {
     object: objConversationThread,
     metadata: {
@@ -329,64 +364,95 @@ export const linkThreadTriggersFollowUp = defineLink({
   toMany: {
     object: objFollowUpAction,
     metadata: {
-      apiName: "originatingThread",
-      displayName: "originatingThread",
-      pluralDisplayName: "originatingThread",
+      apiName: "thread",
+      displayName: "thread",
+      pluralDisplayName: "thread",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionGenerateCommunicationStrategy = defineCreateObjectAction({
-  objectType: objCommunicationStrategy,
-  apiName: "generate-communication-strategy",
-  displayName: "Generate Communication Strategy",
-  description: "Creates a new communication strategy based on emotional analytics signals and policy guardrails.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    strategyTitle: reqStr(),
-    toneProfile: reqStr(),
-    escalationLevel: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkGuardrailConstrainsDraft = defineLink({
+  apiName: "guardrailConstrainsDraft",
+  one: {
+    object: objPolicyGuardrail,
+    metadata: {
+      apiName: "constrainedDrafts",
+      displayName: "constrainedDrafts",
+      pluralDisplayName: "constrainedDrafts",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objDraftCandidate,
+    metadata: {
+      apiName: "guardrail",
+      displayName: "guardrail",
+      pluralDisplayName: "guardrail",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "communicatorControlPlaneToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "communicatorControlPlaneGovernedRecords",
+      displayName: "communicatorControlPlaneGovernedRecords",
+      pluralDisplayName: "communicatorControlPlaneGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objConversationThread,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "communicatorControlPlaneToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "communicatorControlPlaneDomainItems",
+      displayName: "communicatorControlPlaneDomainItems",
+      pluralDisplayName: "communicatorControlPlaneDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objConversationThread,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionApproveDraftCandidate = defineCreateObjectAction({
   objectType: objDraftCandidate,
   apiName: "approve-draft-candidate",
   displayName: "Approve Draft Candidate",
-  description: "Marks a draft candidate as approved for delivery, satisfying high-risk approval requirements.",
+  description: "Approves a draft candidate for delivery, transitioning it from pending to approved state. Required for high-risk drafts above the policy guardrail threshold.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    subjectLine: reqStr(),
-    bodyContent: reqStr(),
-    wordCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionExecuteDeliveryOrchestration = defineCreateObjectAction({
-  objectType: objDeliveryOrchestration,
-  apiName: "execute-delivery-orchestration",
-  displayName: "Execute Delivery Orchestration",
-  description: "Triggers provider selection and message send through the mailer and external-service-adapter.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    providerSelection: reqStr(),
-    sendAttemptCount: reqInt(),
-    retryDelayMs: reqInt(),
+    draftBody: reqStr(),
+    riskScore: reqDbl(),
+    isApproved: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,13 +465,51 @@ export const actionCloseConversationThread = defineCreateObjectAction({
   objectType: objConversationThread,
   apiName: "close-conversation-thread",
   displayName: "Close Conversation Thread",
-  description: "Marks a conversation thread as inactive and archives its state.",
+  description: "Marks a conversation thread as archived and closes it, preventing further outbound messages on the thread.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     threadSubject: reqStr(),
-    messageCount: reqInt(),
-    lastActivityAt: reqTs(),
+    provider: reqStr(),
+    externalThreadId: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionExecuteDeliveryOrchestration = defineCreateObjectAction({
+  objectType: objDeliveryOrchestration,
+  apiName: "execute-delivery-orchestration",
+  displayName: "Execute Delivery Orchestration",
+  description: "Triggers provider-native delivery through the mailer and external-service adapter, respecting egress posture and execution mode.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    selectedProvider: reqStr(),
+    executedAt: reqTs(),
+    deliveryStatus: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGenerateCommunicationStrategy = defineCreateObjectAction({
+  objectType: objCommunicationStrategy,
+  apiName: "generate-communication-strategy",
+  displayName: "Generate Communication Strategy",
+  description: "Invokes the agent component to produce a new strategy version, adapting tone and escalation using emotional-analytics signals.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    strategyVersion: reqInt(),
+    toneDirective: reqStr(),
+    escalationLevel: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,13 +522,32 @@ export const actionScheduleFollowUpAction = defineCreateObjectAction({
   objectType: objFollowUpAction,
   apiName: "schedule-follow-up-action",
   displayName: "Schedule Follow-Up Action",
-  description: "Creates a new follow-up action with priority and due date derived from thread state.",
+  description: "Creates a scheduled follow-up action linked to a conversation thread, ensuring continuity of external communication.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     actionDescription: reqStr(),
+    scheduledFor: reqTs(),
     priority: reqInt(),
-    dueAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivatePolicyGuardrail = defineCreateObjectAction({
+  objectType: objPolicyGuardrail,
+  apiName: "activate-policy-guardrail",
+  displayName: "Activate Policy Guardrail",
+  description: "Activates or deactivates a policy guardrail, updating the egress posture and risk threshold enforcement.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    policyName: reqStr(),
+    riskThreshold: reqDbl(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

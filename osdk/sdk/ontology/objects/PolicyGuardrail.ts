@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CommunicationStrategy } from './CommunicationStrategy.js';
+import type { DraftCandidate } from './DraftCandidate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,32 @@ import type {
 
 export namespace PolicyGuardrail {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcementLevel'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnabled'
-    | 'lastModifiedAt'
-    | 'policyCategory'
+    | 'isActive'
+    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
     | 'policyName'
+    | 'repositoryAnchorId'
+    | 'riskThreshold'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly constrainedStrategies: CommunicationStrategy.ObjectSet;
+    readonly constrainedDrafts: DraftCandidate.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,12 +55,6 @@ export namespace PolicyGuardrail {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnforcementLevel'
-     */
-    readonly enforcementLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +76,39 @@ export namespace PolicyGuardrail {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnabled'
+     *   display name: 'IsActive'
      */
-    readonly isEnabled: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'LastEvaluatedAt'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PolicyName'
      */
     readonly policyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskThreshold'
+     */
+    readonly riskThreshold: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface PolicyGuardrail extends $ObjectTypeDefinition {
     strictProps: PolicyGuardrail.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PolicyGuardrail';
-    description: 'A policy rule that constrains communication behavior, such as approval requirements or prohibited content patterns.';
+    description: 'Policy rule that constrains agent behavior, requiring approval for high-risk communication and enforcing egress posture.';
     displayName: 'Policy Guardrail';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface PolicyGuardrail extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainedStrategies: $ObjectMetadata.Link<CommunicationStrategy, true>;
+      constrainedDrafts: $ObjectMetadata.Link<DraftCandidate, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,12 +190,6 @@ export interface PolicyGuardrail extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnforcementLevel'
-       */
-      enforcementLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +211,39 @@ export interface PolicyGuardrail extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnabled'
+       *   display name: 'IsActive'
        */
-      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'LastEvaluatedAt'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      policyCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PolicyName'
        */
       policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskThreshold'
+       */
+      riskThreshold: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

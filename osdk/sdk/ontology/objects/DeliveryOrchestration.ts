@@ -17,30 +17,43 @@ import type {
 
 export namespace DeliveryOrchestration {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deliveryStatus'
     | 'egressPermitted'
     | 'entityId'
+    | 'executedAt'
     | 'executionMode'
-    | 'fallbackProvider'
     | 'governanceStatus'
-    | 'lastAttemptAt'
-    | 'providerSelection'
-    | 'retryDelayMs'
-    | 'sendAttemptCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'selectedProvider'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceDraft: $SingleLinkAccessor<DraftCandidate>;
+    readonly draftCandidate: $SingleLinkAccessor<DraftCandidate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeliveryStatus'
+     */
+    readonly deliveryStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +69,15 @@ export namespace DeliveryOrchestration {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'ExecutedAt'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly executedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FallbackProvider'
+     *   display name: 'ExecutionMode'
      */
-    readonly fallbackProvider: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +87,21 @@ export namespace DeliveryOrchestration {
     /**
      *   property status: active
      *
-     *   display name: 'LastAttemptAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastAttemptAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderSelection'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly providerSelection: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetryDelayMs'
+     *   display name: 'SelectedProvider'
      */
-    readonly retryDelayMs: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SendAttemptCount'
-     */
-    readonly sendAttemptCount: $PropType['integer'] | undefined;
+    readonly selectedProvider: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +144,7 @@ export interface DeliveryOrchestration extends $ObjectTypeDefinition {
     strictProps: DeliveryOrchestration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeliveryOrchestration';
-    description: 'A record tracking provider selection, send attempt, retry logic, and fallback routing for a message delivery.';
+    description: 'Execution record that selects provider, routes through mailer and external-service adapter, and tracks delivery outcome.';
     displayName: 'Delivery Orchestration';
     icon: {
       type: 'blueprint';
@@ -146,13 +153,13 @@ export interface DeliveryOrchestration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceDraft: $ObjectMetadata.Link<DraftCandidate, false>;
+      draftCandidate: $ObjectMetadata.Link<DraftCandidate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +168,21 @@ export interface DeliveryOrchestration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeliveryStatus'
+       */
+      deliveryStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +198,15 @@ export interface DeliveryOrchestration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'ExecutedAt'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FallbackProvider'
+       *   display name: 'ExecutionMode'
        */
-      fallbackProvider: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +216,21 @@ export interface DeliveryOrchestration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastAttemptAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastAttemptAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderSelection'
+       *   display name: 'RepositoryAnchorId'
        */
-      providerSelection: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetryDelayMs'
+       *   display name: 'SelectedProvider'
        */
-      retryDelayMs: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SendAttemptCount'
-       */
-      sendAttemptCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      selectedProvider: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

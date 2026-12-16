@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveDraftCandidate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bodyContent: {
-      displayName: 'BodyContent';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,6 +22,12 @@ export namespace approveDraftCandidate {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    draftBody: {
+      displayName: 'DraftBody';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,29 +47,35 @@ export namespace approveDraftCandidate {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sentimentScore: {
-      displayName: 'SentimentScore';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    subjectLine: {
-      displayName: 'SubjectLine';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    riskScore: {
+      displayName: 'RiskScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,21 +89,17 @@ export namespace approveDraftCandidate {
       nullable: false;
       type: 'string';
     };
-    wordCount: {
-      displayName: 'WordCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Marks a draft candidate as approved for delivery, satisfying high-risk approval requirements.
+   * Approves a draft candidate for delivery, transitioning it from pending to approved state. Required for high-risk drafts above the policy guardrail threshold.
    */
   export interface Params {
-    readonly bodyContent: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly draftBody: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,25 +107,25 @@ export namespace approveDraftCandidate {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sentimentScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly subjectLine: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly riskScore: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wordCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a draft candidate as approved for delivery, satisfying high-risk approval requirements.
+     * Approves a draft candidate for delivery, transitioning it from pending to approved state. Required for high-risk drafts above the policy guardrail threshold.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveDraftCandidate.Params,
@@ -132,29 +140,30 @@ export namespace approveDraftCandidate {
 }
 
 /**
- * Marks a draft candidate as approved for delivery, satisfying high-risk approval requirements.
+ * Approves a draft candidate for delivery, transitioning it from pending to approved state. Required for high-risk drafts above the policy guardrail threshold.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bodyContent
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} draftBody
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [sentimentScore]
- * @param {ActionParam.PrimitiveType<"string">} subjectLine
+ * @param {ActionParam.PrimitiveType<"boolean">} isApproved
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} riskScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} wordCount
  */
 export interface approveDraftCandidate extends ActionDefinition<approveDraftCandidate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveDraftCandidate';
-    description: 'Marks a draft candidate as approved for delivery, satisfying high-risk approval requirements.';
+    description: 'Approves a draft candidate for delivery, transitioning it from pending to approved state. Required for high-risk drafts above the policy guardrail threshold.';
     displayName: 'Approve Draft Candidate';
     modifiedEntities: {
       DraftCandidate: {

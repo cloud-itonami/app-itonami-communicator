@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace closeConversationThread {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,11 +41,11 @@ export namespace closeConversationThread {
       nullable: false;
       type: 'string';
     };
-    followUpDueAt: {
-      displayName: 'FollowUpDueAt';
+    externalThreadId: {
+      displayName: 'ExternalThreadId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -47,8 +53,8 @@ export namespace closeConversationThread {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isArchived: {
+      displayName: 'IsArchived';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -56,14 +62,32 @@ export namespace closeConversationThread {
     lastActivityAt: {
       displayName: 'LastActivityAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    messageCount: {
-      displayName: 'MessageCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provider: {
+      displayName: 'Provider';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sentimentScore: {
+      displayName: 'SentimentScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     threadSubject: {
       displayName: 'ThreadSubject';
@@ -86,9 +110,11 @@ export namespace closeConversationThread {
   };
 
   /**
-   * Marks a conversation thread as inactive and archives its state.
+   * Marks a conversation thread as archived and closes it, preventing further outbound messages on the thread.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,15 +123,21 @@ export namespace closeConversationThread {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly followUpDueAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly externalThreadId: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastActivityAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly lastActivityAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly messageCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provider: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sentimentScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly threadSubject: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace closeConversationThread {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a conversation thread as inactive and archives its state.
+     * Marks a conversation thread as archived and closes it, preventing further outbound messages on the thread.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeConversationThread.Params,
@@ -132,21 +164,25 @@ export namespace closeConversationThread {
 }
 
 /**
- * Marks a conversation thread as inactive and archives its state.
+ * Marks a conversation thread as archived and closes it, preventing further outbound messages on the thread.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [followUpDueAt]
+ * @param {ActionParam.PrimitiveType<"string">} externalThreadId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} lastActivityAt
- * @param {ActionParam.PrimitiveType<"integer">} messageCount
+ * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivityAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} provider
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [sentimentScore]
  * @param {ActionParam.PrimitiveType<"string">} threadSubject
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace closeConversationThread {
 export interface closeConversationThread extends ActionDefinition<closeConversationThread.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeConversationThread';
-    description: 'Marks a conversation thread as inactive and archives its state.';
+    description: 'Marks a conversation thread as archived and closes it, preventing further outbound messages on the thread.';
     displayName: 'Close Conversation Thread';
     modifiedEntities: {
       ConversationThread: {

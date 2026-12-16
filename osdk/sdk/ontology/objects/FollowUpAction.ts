@@ -18,20 +18,22 @@ import type {
 export namespace FollowUpAction {
   export type PropertyKeys =
     | 'actionDescription'
-    | 'assignedTo'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dueAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isCompleted'
+    | 'ontologyVerificationState'
     | 'priority'
+    | 'repositoryAnchorId'
+    | 'scheduledFor'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingThread: $SingleLinkAccessor<ConversationThread>;
+    readonly thread: $SingleLinkAccessor<ConversationThread>;
   }
 
   export interface Props {
@@ -44,21 +46,15 @@ export namespace FollowUpAction {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedTo'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedTo: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DueAt'
-     */
-    readonly dueAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +88,27 @@ export namespace FollowUpAction {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Priority'
      */
     readonly priority: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduledFor'
+     */
+    readonly scheduledFor: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface FollowUpAction extends $ObjectTypeDefinition {
     strictProps: FollowUpAction.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FollowUpAction';
-    description: 'A first-class object representing a scheduled follow-up action derived from conversation state.';
+    description: 'Scheduled follow-up task linked to a conversation thread, ensuring continuity of external communication.';
     displayName: 'Follow-Up Action';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface FollowUpAction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingThread: $ObjectMetadata.Link<ConversationThread, false>;
+      thread: $ObjectMetadata.Link<ConversationThread, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,21 +181,15 @@ export interface FollowUpAction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedTo'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedTo: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DueAt'
-       */
-      dueAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +223,27 @@ export interface FollowUpAction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Priority'
        */
       priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduledFor'
+       */
+      scheduledFor: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
